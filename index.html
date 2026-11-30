@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Langgeng! ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+  --pink: #f8dce8;
+  --pink-dark: #d98eae;
+  --pink-deep: #a9577b;
+  --cream: #fff9f4;
+  --text: #80566b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff5f8, #fce5ee, #fff9f2);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.music-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+  border: 1px solid #edc3d4;
+  border-radius: 30px;
+  padding: 10px 15px;
+  background: #fffafc;
+  color: var(--pink-deep);
+  box-shadow: 0 4px 15px #b77b9520;
+}
+
+.slide {
+  display: none;
+  min-height: 100vh;
+  padding: 75px 18px 35px;
+  align-items: center;
+  justify-content: center;
+  animation: appear .7s ease;
+}
+
+.slide.active {
+  display: flex;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper {
+  width: min(100%, 720px);
+  padding: 35px 30px;
+  border: 1px solid #f2d5e0;
+  border-radius: 25px;
+  background: rgba(255, 251, 248, .94);
+  box-shadow: 0 12px 40px #a75d7d18;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: #c47d9b;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--pink-deep);
+}
+
+h1 {
+  font-size: clamp(35px, 8vw, 57px);
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: clamp(27px, 6vw, 38px);
+  margin-bottom: 18px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 12px 0;
+}
+
+.small {
+  font-size: 13px;
+  color: #ad7d92;
+}
+
+.flower-decoration {
+  font-size: 27px;
+  margin: 12px 0;
+}
+
+.primary-button {
+  border: none;
+  border-radius: 30px;
+  padding: 13px 24px;
+  margin-top: 22px;
+  background: linear-gradient(135deg, #e9abc4, #cf82a4);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 5px 15px #c17b9b35;
+  transition: .25s;
+}
+
+.primary-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #c17b9b45;
+}
+
+.secondary-button {
+  border: 1px solid #e9bfd0;
+  border-radius: 30px;
+  padding: 12px 22px;
+  margin-top: 20px;
+  background: #fff8fb;
+  color: var(--pink-deep);
+  font-weight: 600;
+}
+
+.envelope {
+  font-size: 90px;
+  margin: 15px 0;
+  animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* SLIDE 2: CAKE */
+
+.cake-area {
+  margin: 25px auto 15px;
+  width: 210px;
+  position: relative;
+  height: 175px;
+}
+
+.cake {
+  position: absolute;
+  bottom: 5px;
+  left: 20px;
+  width: 170px;
+  height: 85px;
+  background: #f3b7cb;
+  border-radius: 15px 15px 20px 20px;
+  border-bottom: 9px solid #e99db8;
+  box-shadow: inset 0 -5px #ffffff50;
+}
+
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 0;
+  width: 170px;
+  height: 30px;
+  border-radius: 50%;
+  background: #fff0f4;
+}
+
+.cake::after {
+  content: "♥  ♥  ♥";
+  position: absolute;
+  width: 100%;
+  top: 35px;
+  color: #fff8fa;
+  font-size: 19px;
+  letter-spacing: 13px;
+  text-align: center;
+}
+
+.candle {
+  position: absolute;
+  bottom: 90px;
+  left: 98px;
+  width: 14px;
+  height: 52px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg, #fff5f7, #fff5f7 5px, #e8a3bf 5px, #e8a3bf 10px
+  );
+  z-index: 2;
+}
+
+.flame {
+  position: absolute;
+  top: -24px;
+  left: 2px;
+  width: 11px;
+  height: 20px;
+  background: #ffc85d;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 16px #ffc85d;
+  animation: flicker .5s infinite alternate;
+}
+
+.flame.off {
+  display: none;
+}
+
+@keyframes flicker {
+  from { transform: scale(1) rotate(-5deg); }
+  to { transform: scale(1.12) rotate(5deg); }
+}
+
+.wish-message {
+  display: none;
+  color: #bd7192;
+  font-weight: 600;
+  margin-top: 15px;
+}
+
+/* SLIDE 3: GALLERY */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  max-width: 510px;
+  margin: 28px auto 20px;
+}
+
+.polaroid {
+  background: white;
+  padding: 9px 9px 15px;
+  box-shadow: 0 5px 15px #895a6d20;
+  border-radius: 3px;
+  opacity: 0;
+  transform: translateY(25px) rotate(-4deg);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.polaroid.show {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt));
+}
+
+.polaroid:nth-child(even) {
+  --tilt: 4deg;
+}
+
+.polaroid:nth-child(odd) {
+  --tilt: -3deg;
+}
+
+.polaroid img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  display: block;
+  background: #f7e3eb;
+}
+
+.polaroid p {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  margin: 10px 0 0;
+  color: #a86683;
+}
+
+/* SLIDE 4: LETTER */
+
+.letter {
+  text-align: left;
+  background: #fffaf5;
+  border: 1px solid #f1dfd1;
+  padding: 28px 25px;
+  border-radius: 5px;
+  box-shadow: 0 8px 20px #a57d5d15;
+  line-height: 1.95;
+  font-size: 14px;
+}
+
+.letter .greeting {
+  font-family: 'Playfair Display', serif;
+  color: #a9577b;
+  font-size: 22px;
+  margin-bottom: 15px;
+}
+
+.signature {
+  margin-top: 20px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 17px;
+  color: #a9577b;
+}
+
+/* SLIDE 5: WISHES */
+
+.wishes {
+  text-align: left;
+  max-width: 480px;
+  margin: 25px auto;
+}
+
+.wish-item {
+  background: #fff8fb;
+  border: 1px solid #f3dce6;
+  border-radius: 13px;
+  padding: 13px 15px;
+  margin: 10px 0;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+/* SLIDE 6: GIFT */
+
+.gift {
+  font-size: 105px;
+  display: inline-block;
+  margin: 18px 0;
+  cursor: pointer;
+  transition: transform .5s;
+}
+
+.gift:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.gift.open {
+  animation: giftOpen .7s forwards;
+}
+
+@keyframes giftOpen {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3) rotate(10deg); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.final-message {
+  display: none;
+  animation: appear 1.5s ease;
+}
+
+.final-message.show {
+  display: block;
+}
+
+/* FLOWER EFFECT */
+
+.flower {
+  position: fixed;
+  top: -40px;
+  z-index: 200;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-30px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+.slide-number {
+  margin-top: 25px;
+  font-size: 11px;
+  color: #c393a8;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+  .paper {
+    padding: 28px 18px;
+  }
+
+  .slide {
+    padding: 75px 12px 25px;
+  }
+
+  .polaroid img {
+    height: 135px;
+  }
+
+  .letter {
+    padding: 22px 17px;
+    font-size: 13px;
+  }
+
+  .gallery-grid {
+    gap: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">
+  ♫ Putar Musik
+</button>
+
+<audio id="music" loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SLIDE 1 -->
+<section class="slide active" id="slide1">
+  <div class="paper">
+    <div class="flower-decoration">🌷 ✿ 🌸</div>
+    <p class="eyebrow">A special day for someone special</p>
+    <h1>Happy Birthday!</h1>
+    <h2 style="font-size:25px;">A Little Surprise for Langgeng ♡</h2>
+    <div class="envelope">💌</div>
+    <p>Hari ini adalah hari spesial seseorang yang sedang bertambah usia.</p>
+    <p>Aku sudah menyiapkan sedikit kejutan untukmu. Semoga kamu suka, ya!</p>
+    <button class="primary-button" onclick="nextSlide(2)">
+      Buka Kejutanmu ♡
+    </button>
+    <div class="slide-number">01 / 06</div>
+  </div>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="slide" id="slide2">
+  <div class="paper">
+    <div class="flower-decoration">🎀 🌷 🎀</div>
+    <p class="eyebrow">A wish for your new chapter</p>
+    <h2>Make a Wish!</h2>
+    <p>Sebelum memulai hari spesialmu, jangan lupa buat satu permohonan dalam hati, ya.</p>
+    <p>Semoga segala hal baik yang sedang kamu usahakan, satu per satu bisa menjadi kenyataan.</p>
+
+    <div class="cake-area">
+      <div class="candle">
+        <div class="flame" id="flame"></div>
+      </div>
+      <div class="cake"></div>
+    </div>
+
+    <button class="primary-button" id="blowButton" onclick="blowCandle()">
+      Tiup Lilinnya! 🎂
+    </button>
+
+    <div class="wish-message" id="wishMessage">
+      Yeay! Semoga semua doa baikmu terwujud! ♡
+    </div>
+
+    <br>
+    <button class="secondary-button" onclick="nextSlide(3)">
+      Lanjut →
+    </button>
+    <div class="slide-number">02 / 06</div>
+  </div>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="slide" id="slide3">
+  <div class="paper">
+    <div class="flower-decoration">🌸 📷 🌸</div>
+    <p class="eyebrow">A little collection of memories</p>
+    <h2>A Little Gallery of You</h2>
+
+    <p>Beberapa potret dari seseorang yang hari ini sedang kita rayakan.</p>
+
+    <div class="gallery-grid">
+      <div class="polaroid">
+        <img src="foto1.jpeg" alt="Foto Langgeng 1">
+        <p>Simply beautiful ✨</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="foto2.jpeg" alt="Foto Langgeng 2">
+        <p>Keep shining! 🌷</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="foto3.jpeg" alt="Foto Langgeng 3">
+        <p>You're so precious ♡</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="foto4.jpeg" alt="Foto Langgeng 4">
+        <p>Stay happy always! 💗</p>
+      </div>
+    </div>
+
+    <p>Semoga kamu selalu punya alasan untuk tersenyum dan nggak pernah lupa bahwa dirimu juga berharga.</p>
+
+    <button class="primary-button" onclick="nextSlide(4)">
+      Ada Surat Untukmu 💌
+    </button>
+    <div class="slide-number">03 / 06</div>
+  </div>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="slide" id="slide4">
+  <div class="paper">
+    <div class="flower-decoration">💌 🌷 💌</div>
+    <p class="eyebrow">A letter from me to you</p>
+    <h2>A Letter for You</h2>
+
+    <div class="letter">
+      <div class="greeting">Hai, Langgengggggg!</div>
+
+      <p><b>Selamat ulang tahun, ya!</b></p>
+
+      <p>Nggak terasa sekarang kamu sudah bertambah usia lagi. Ada banyak hal yang mungkin sudah kamu lewati selama setahun terakhir, entah itu hal-hal menyenangkan, melelahkan, atau bahkan hal-hal yang mungkin nggak pernah kamu ceritakan kepada siapa pun.</p>
+
+      <p>Di hari spesialmu ini, aku cuma ingin kamu tahu bahwa aku bersyukur bisa mengenalmu. Terima kasih sudah menjadi bagian dari cerita dan hari-hariku. Walaupun sekarang kita sudah nggak berada di satu kabupaten lagi, aku harap jarak nggak membuat persahabatan kita ikut menjauh, yaaaa.</p>
+
+      <p>Semoga di usia yang baru ini, kamu semakin mengenal dirimu sendiri, semakin dekat dengan hal-hal yang selama ini kamu impikan, dan semoga kamu selalu punya alasan untuk bahagia. Jangan lupa untuk tetap menghargai dirimu sendiri, ya. Kamu sudah berusaha sejauh ini, dan itu juga sesuatu yang patut kamu banggakan.</p>
+
+      <p>ANDDDDD, satu lagi, semoga kamu makin sayang sama Shiva imutttt, titiiiii, dan pipiiiiiiiiiiiii. Wajib hukumnya!!! WKWKWKWK.</p>
+
+      <div class="signature">
+        Dari aku,<br>
+        Shiva imut, lucu, baik, dan tidak sombong. ♡
+      </div>
+    </div>
+
+    <button class="primary-button" onclick="nextSlide(5)">
+      Baca Doa Dariku 🌷
+    </button>
+    <div class="slide-number">04 / 06</div>
+  </div>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="slide" id="slide5">
+  <div class="paper">
+    <div class="flower-decoration">🌼 🌷 🌼</div>
+    <p class="eyebrow">A little prayer for you</p>
+    <h2>Doa Kecil Dariku</h2>
+
+    <div class="wishes">
+      <div class="wish-item">♡ Semoga kamu selalu diberikan kesehatan dan kebahagiaan.</div>
+      <div class="wish-item">♡ Semoga segala urusanmu dipermudah dan setiap langkahmu diberikan kelancaran.</div>
+      <div class="wish-item">♡ Semoga kamu selalu dikelilingi orang-orang yang tulus menyayangimu.</div>
+      <div class="wish-item">♡ Semoga kamu tetap kuat melewati hari-hari yang tidak mudah.</div>
+      <div class="wish-item">♡ Semoga hal-hal yang selama ini kamu semogakan bisa segera terwujud.</div>
+    </div>
+
+    <h2 style="font-size:24px;">Semoga banyak hal baik menunggumu di depan sana. ♡</h2>
+
+    <p>Ada satu kejutan terakhir yang sudah aku siapkan...</p>
+
+    <button class="primary-button" onclick="nextSlide(6)">
+      Lihat Kejutan Terakhir 🎁
+    </button>
+    <div class="slide-number">05 / 06</div>
+  </div>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="slide" id="slide6">
+  <div class="paper">
+    <div class="flower-decoration">🌸 🎀 🌸</div>
+    <p class="eyebrow">A little something for you</p>
+    <h2>One Last Surprise...</h2>
+
+    <p>Klik kotak hadiah di bawah ini untuk membuka kejutan terakhir dariku!</p>
+
+    <div class="gift" id="gift" onclick="openGift()">🎁</div>
+
+    <div>
+      <button class="primary-button" id="giftButton" onclick="openGift()">
+        Buka Hadiahmu ♡
+      </button>
+    </div>
+
+    <div class="final-message" id="finalMessage">
+      <div class="flower-decoration">🌸 🌷 💮 🌼</div>
+      <h2>Selamat Bertambah Usia, Langgeng!</h2>
+
+      <p>Mungkin aku belum bisa hadir secara langsung untuk merayakan hari spesialmu, tetapi aku harap kejutan kecil ini bisa menjadi salah satu hal manis yang kamu temui hari ini.</p>
+
+      <p>Jangan terlalu keras pada dirimu sendiri, ya. Kamu juga pantas mendapatkan banyak kebahagiaan, ketenangan, dan hal-hal baik dalam hidup.</p>
+
+      <p>Semoga perjalananmu ke depan dipenuhi cerita indah, orang-orang baik, dan banyak alasan untuk tersenyum.</p>
+
+      <h2 style="font-size:26px;">Happy Birthday! ♡</h2>
+
+      <p>Sampai bertemu di cerita-cerita baik berikutnya.</p>
+
+      <div class="signature">
+        — Shiva 💗
+      </div>
+    </div>
+
+    <div class="slide-number">06 / 06</div>
+  </div>
+</section>
+
+<script>
+let currentSlide = 1;
+let musicPlaying = false;
+
+function nextSlide(number) {
+  document.getElementById("slide" + currentSlide).classList.remove("active");
+
+  currentSlide = number;
+
+  document.getElementById("slide" + currentSlide).classList.add("active");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (number === 3) {
+    showGallery();
+  }
+}
+
+// MUSIC
+function toggleMusic() {
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (!musicPlaying) {
+    music.play().then(() => {
+      musicPlaying = true;
+      button.textContent = "♫ Jeda Musik";
+    }).catch(() => {
+      alert("Musik belum bisa diputar. Pastikan file lagu.mp3 ada di folder yang sama.");
+    });
+  } else {
+    music.pause();
+    musicPlaying = false;
+    button.textContent = "♫ Putar Musik";
+  }
+}
+
+// BLOW CANDLE
+function blowCandle() {
+  const flame = document.getElementById("flame");
+  const message = document.getElementById("wishMessage");
+  const button = document.getElementById("blowButton");
+
+  flame.classList.add("off");
+  message.style.display = "block";
+  button.textContent = "Yeay, berhasil! ♡";
+  button.disabled = true;
+  button.style.opacity = ".65";
+}
+
+// GALLERY ANIMATION
+function showGallery() {
+  const photos = document.querySelectorAll(".polaroid");
+
+  photos.forEach((photo, index) => {
+    setTimeout(() => {
+      photo.classList.add("show");
+    }, 250 * (index + 1));
+  });
+}
+
+// FLOWER RAIN
+function makeFlowers() {
+  const flowers = ["🌸", "🌷", "🌼", "💮", "🌺", "✿"];
+
+  for (let i = 0; i < 65; i++) {
+    setTimeout(() => {
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+
+      flower.style.left = Math.random() * 100 + "vw";
+      flower.style.fontSize = (17 + Math.random() * 19) + "px";
+      flower.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => {
+        flower.remove();
+      }, 7500);
+    }, i * 65);
+  }
+}
+
+// OPEN GIFT
+let giftOpened = false;
+
+function openGift() {
+  if (giftOpened) return;
+
+  giftOpened = true;
+
+  const gift = document.getElementById("gift");
+  const button = document.getElementById("giftButton");
+  const message = document.getElementById("finalMessage");
+
+  gift.classList.add("open");
+  button.style.display = "none";
+
+  makeFlowers();
+
+  setTimeout(() => {
+    gift.style.display = "none";
+    message.classList.add("show");
+  }, 700);
+}
+</script>
+
+</body>
+</html>
